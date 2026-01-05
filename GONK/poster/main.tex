@@ -1,0 +1,100 @@
+\documentclass[12pt,a3paper]{article}
+\usepackage{better_poster}
+
+
+% ---- fill in from here
+
+% authors
+\title{GONK (Generative OpenSource Neural Kompanion)}
+\author{A project in IN5590 by Alan Handren-Hashim Aziz and Kasper André Meldre Bilet \\ E-mail: ahaziz@ifi.uio.no and bilet@ifi.uio.no }
+
+% type of poster: [exp]erimental results, [methods], [theory]
+% Disclaimer: the original classification had "study" and "intervention" as separate categories. I group them under experimental results.
+\newcommand\postertype{exp} % [exp],[methods],[theory]
+
+\begin{document}
+
+% main point of your study
+\makefinding{
+\textbf{GONK (Generative OpenSource Neural Kompanion)}.
+}
+
+
+% \makemain{
+% }{
+
+% }
+
+
+% the main text of your poster goes here
+\makemain{
+    % you can have 1 or 2 columns
+    \raggedcolumns
+    \begin{multicols}{2}
+        \section{Intro}
+        GONK is the first ever Generative OpenSource \\ Neural Kompanion straight from Goop. It has the ability to detect and converse with humans, display different moods and move its upper body. \\
+        Goals:
+        \begin{itemize}
+        \setlength\itemsep{0.1em}
+            \item Arm and torso movement
+            \item Human recognition
+            \item Conversation ability
+        \end{itemize}
+        Nice to have's:
+        \begin{itemize}
+        \setlength\itemsep{0.1em}
+            \item Mimicking human movements (Not achieved)
+            \item Display emotions (Achieved)
+        \end{itemize}
+  
+        \section{Tools}
+        Tools used for this project were as follows: 
+        \begin{itemize}
+        \setlength\itemsep{0.1em}
+            \item Dynamixel AX12
+            \item Dynamixel AX18
+            \item Raspberry Pi 3 B+
+            \item Raspberry Camera Module 3
+            \item 4 Ohms Speaker
+            \item MAX98357A
+            \item Teensy 4.0
+            \item Sparkfun: Electret Microphone
+            \item Sparkfun: Color 320x240 TFT Touchscreen, ILI9341 Controller Chip
+        \end{itemize}
+
+        YOLOv11 was used for human detection. To make it run more smoothly on the Raspberry Pi 3B+, the model was exported to the NCNN format made for mobile devices. \\
+        A LLM pipeline using OpenAI, ElevenLabs and Microsoft Azure backend was also used to lessen the computational load on the Raspberry Pi 3B+ and make the conversation more organic.
+        
+    % this determines where your columns will be separated
+    \columnbreak
+
+        \section{Conclusion}
+
+        Our goals were all achieved, and we also managed to achieve one of our nice-to-haves. However, we were not able to implement human movement mimicking.  \\ \\
+        Using an NCNN instead of the standard YOLOv11.pt weights or ONNX made it less computationally heavy for the Raspberry Pi 3B+, making it run faster than ONNX when both were tested. \\
+        Setting up an LLM pipeline using Microsoft Azure, OpenAI, and ElevenLabs also lessened the computational load on the Raspberry Pi 3B+ by running it on their servers instead of natively. \\ \\
+
+        A big part of what could have been done differently is to make the body of the robot larger to improve cable management. The current design has enough space for the current cables, but it is a tedious task to put them together. The robot was supposed to be modular and have easy-to-replace parts if needed, but in its current form, this would prove challenging. The design would need to be bigger and changed to a more modular design.
+    
+    \end{multicols}
+}
+% If you have extra figures or data to show
+\makeextracolumn{
+    \includegraphics[width=0.9\linewidth]{images/3.png}
+    
+    %\begin{itemize}
+    %\setlength\itemsep{0.1em}
+    %    \item Stuff you don't want to forget
+    %    \item But is not essential
+    %\end{itemize}
+}
+
+% footer
+% generate qr code from https://www.qr-code-generator.com/ and replace qr_code.png
+% default: barcode on the left
+\makealtfooter{images/uni_logo.pdf}{images/qr-code.png}
+
+% replace with this like for barcode on the right
+%\makealtfooter{images/uni_logo.png}{images/qr-code.png}
+ 
+\end{document}
